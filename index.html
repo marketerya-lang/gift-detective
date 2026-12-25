@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>연말 선물 최저가 탐정</title>
+<meta name="description" content="인스타360 GO Ultra는 오늘 사라! 다나와·11번가 값을 직접 비교해 지금 살지, 기다릴지 알려 드립니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="연말 선물 최저가 탐정">
+<meta property="og:description" content="인스타360 GO Ultra는 오늘 사라! 497,980원 · 출시가보다 약 12만 원 쌉니다.">
+<meta property="og:image" content="https://marketerya-lang.github.io/gift-detective/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://marketerya-lang.github.io/gift-detective/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#16302b">
+<style>
+  :root {
+    --ink: #1b2422; --sub: #5f6b68; --line: #e2ddd2; --paper: #f5f1e8; --card: #fffdf8;
+    --deep: #16302b; --gold: #e9b949;
+    --buy: #17704a; --buy-bg: #e1f2e8; --other: #94570a; --other-bg: #fbecd2; --wait: #2a5ba3; --wait-bg: #e2ecf9;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; line-height: 1.6; word-break: keep-all; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 0 16px 120px; }
+
+  .top { background: var(--deep); color: #fff; margin: 0 -16px; padding: 28px 20px 26px; border-radius: 0 0 22px 22px; }
+  .top .kicker { color: var(--gold); font-weight: 700; font-size: 14px; letter-spacing: .02em; }
+  .top h1 { margin: 4px 0 6px; font-size: 28px; line-height: 1.25; letter-spacing: -0.02em; }
+  .top .meta { margin: 0; color: #b9c8c4; font-size: 14px; }
+
+  .today { background: var(--card); border: 2px solid var(--deep); border-radius: 18px; padding: 20px; margin-top: 18px; }
+  .today .label { display: inline-block; background: var(--gold); color: #2b2200; font-weight: 800; font-size: 13px; padding: 3px 10px; border-radius: 999px; }
+  .today h2 { margin: 10px 0 4px; text-wrap: balance; font-size: 25px; line-height: 1.3; letter-spacing: -0.02em; }
+  .today .price { font-size: 32px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .today .price small { display: block; font-size: 15px; font-weight: 600; color: var(--sub); letter-spacing: 0; }
+  .today p { margin: 6px 0 0; font-size: 16px; }
+  .today .go { display: block; text-align: center; margin-top: 14px; padding: 13px; border-radius: 12px; background: var(--deep); color: #fff; font-weight: 700; font-size: 16px; text-decoration: none; }
+
+  h2.sec { font-size: 19px; margin: 34px 0 4px; letter-spacing: -0.01em; }
+  p.sec-sub { margin: 0 0 12px; color: var(--sub); font-size: 14px; }
+
+  .item { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin-top: 12px; scroll-margin-top: 12px; }
+  .item .row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .item h3 { margin: 0; font-size: 18px; line-height: 1.35; letter-spacing: -0.01em; }
+  .item .sub { color: var(--sub); font-size: 13px; }
+  .tag { flex: none; display: inline-block; padding: 4px 11px; border-radius: 999px; font-weight: 800; font-size: 13px; white-space: nowrap; }
+  .tag.buy { background: var(--buy-bg); color: var(--buy); }
+  .tag.other { background: var(--other-bg); color: var(--other); }
+  .tag.wait { background: var(--wait-bg); color: var(--wait); }
+  .item .big { margin-top: 10px; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .item .big small { display: block; font-size: 14px; font-weight: 600; color: var(--sub); letter-spacing: 0; }
+  .item .alt { text-wrap: pretty; font-size: 14px; color: var(--sub); font-variant-numeric: tabular-nums; }
+  .item .why { text-wrap: pretty; margin: 12px 0 0; padding: 12px 14px; border-radius: 12px; font-size: 15px; font-weight: 600; }
+  .item .why.buy { background: var(--buy-bg); }
+  .item .why.other { background: var(--other-bg); }
+  .item .why.wait { background: var(--wait-bg); }
+  .links { display: flex; gap: 8px; margin-top: 12px; }
+  .links a { flex: 1; text-align: center; padding: 11px 6px; border: 1px solid var(--deep); border-radius: 11px; color: var(--deep); font-weight: 700; font-size: 15px; text-decoration: none; background: #fff; }
+  details { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+  summary { cursor: pointer; font-weight: 700; font-size: 15px; color: var(--deep); padding: 4px 0; }
+  details ul { margin: 8px 0 0; padding-left: 20px; font-size: 15px; }
+  details li { margin-bottom: 4px; }
+  details h4 { margin: 14px 0 0; font-size: 14px; }
+  details h4.good { color: var(--buy); }
+  details h4.bad { color: #a23a2a; }
+  .mini { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 10px; font-variant-numeric: tabular-nums; }
+  .mini th, .mini td { text-align: left; padding: 7px 4px; border-bottom: 1px solid var(--line); }
+  .mini th { color: var(--sub); font-weight: 600; font-size: 13px; }
+
+  .plain { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 4px 18px 14px; margin-top: 12px; }
+  .plain details { border-top: 0; margin-top: 0; }
+  .log { list-style: none; margin: 0; padding: 0; font-size: 15px; }
+  .log li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .log li:last-child { border-bottom: 0; }
+  .log b { display: inline-block; min-width: 54px; color: var(--deep); font-variant-numeric: tabular-nums; }
+  footer { margin-top: 26px; color: var(--sub); font-size: 13px; }
+
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(245,241,232,.96); border-top: 1px solid var(--line); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .bar .in { max-width: 528px; margin: 0 auto; display: flex; gap: 8px; }
+  .bar button { flex: 1; border: 0; border-radius: 13px; padding: 14px 8px; font: inherit; font-weight: 800; font-size: 16px; cursor: pointer; }
+  #share { background: #fee500; color: #191600; flex: 1.5; }
+  #copy { background: var(--deep); color: #fff; }
+  .toast { position: fixed; left: 50%; bottom: 92px; transform: translateX(-50%); background: #1b2422; color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .2s; white-space: nowrap; }
+  .toast.on { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="kicker">살까 말까, 대신 알아봤습니다</div>
+    <h1>연말 선물 최저가 탐정</h1>
+    <p class="meta" id="meta"></p>
+  </div>
+
+  <div class="today" id="today"></div>
+
+  <h2 class="sec">조사한 물건</h2>
+  <p class="sec-sub">최종 가격 = 판매가 + 배송비. 카드 할인·쿠폰은 넣지 않았습니다.</p>
+  <div id="list"></div>
+
+  <h2 class="sec">업데이트 기록</h2>
+  <div class="plain"><ul class="log" id="log"></ul></div>
+
+  <h2 class="sec">이렇게 조사했습니다</h2>
+  <div class="plain">
+    <details>
+      <summary>조사 방법과 한계 보기</summary>
+      <ul>
+        <li>다나와와 11번가 화면에서 값을 직접 읽었습니다. 쿠팡·네이버쇼핑은 자동 접속을 막아서 조사하지 못했습니다.</li>
+        <li>다나와는 가격비교 사이트입니다. 다나와 값은 다나와가 보여 준 최저가 쇼핑몰의 값이고, 그 쇼핑몰에 들어가 다시 확인하지는 않았습니다.</li>
+        <li>11번가는 일부 상세 화면이 막혀 검색 결과 화면의 값만 적은 물건이 있습니다. 그런 물건은 도착 예정일을 확인하지 못했습니다.</li>
+        <li>리뷰는 홍보 문구 같은 긴 글, 여러 번 올라온 같은 글, "최고예요" 같은 한 줄, 써 보지 않고 쓴 글을 빼고 읽었습니다.</li>
+        <li>로그인·장바구니·결제는 하지 않았습니다.</li>
+      </ul>
+    </details>
+  </div>
+
+  <footer>가격은 조사한 날 화면에서 읽은 값이며 수시로 바뀝니다. 사기 전에 판매 화면에서 값과 판매자를 다시 확인하세요. 이 페이지의 링크는 광고·제휴 링크가 아닙니다.</footer>
+</div>
+
+<div class="bar"><div class="in">
+  <button id="share" type="button">카톡으로 공유하기</button>
+  <button id="copy" type="button">문구 복사</button>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ───────── 여기만 고치면 됩니다 ─────────
+   새 물건: ITEMS 맨 위에 한 덩어리 추가.
+   오늘의 결론으로 올릴 물건: TODAY에 그 물건의 id.
+   고친 날: UPDATED, 그리고 LOG 맨 위에 한 줄.
+   verdict: "buy"(지금 사라) · "other"(다른 걸 사라) · "wait"(기다려라) */
+const UPDATED = "2026-12-25";
+const TODAY = "insta360-go-ultra";
+const TODAY_HEADLINE = "인스타360 GO Ultra는 오늘 사라!";
+
+const ITEMS = [
+  {
+    id: "insta360-go-ultra",
+    name: "인스타360 GO Ultra",
+    sub: "크리에이터 번들",
+    verdict: "buy",
+    price: "497,980원", shop: "다나와 최저가(옥션) · 무료배송",
+    alt: "11번가 공식지정점 548,000원 · 12/29(화) 이내 도착",
+    why: "출시가보다 약 12만 원 싸고, 이번 달 가격 그래프에서도 낮은 쪽입니다.",
+    reasons: [
+      "출시가 616,000원 → 497,980원 (약 19% 낮음). 백화점·홈쇼핑은 아직 686,000원에 팝니다.",
+      "도착 날짜가 확실한 쪽을 원하면 11번가 공식지정점 548,000원.",
+      "낮 야외·일상 기록용일 때만 권합니다. 실내나 어두운 곳에서 주로 찍는다면 오즈모 액션5 Pro가 더 맞습니다.",
+      "11번가에는 같은 이름으로 747,000원~1,090,200원에 파는 판매자도 있으니 판매자를 확인하세요."
+    ],
+    pros: ["작고 가벼워 옷·목걸이에 자석으로 붙여 두 손 없이 찍는다", "아이·가족 일상, 러닝·테니스처럼 폰 들기 어려운 순간에 좋다", "조작이 쉽고 앱 연동이 편하다"],
+    cons: ["비싸고, 액세서리도 따로 사면 몇만 원씩 든다", "어두운 곳에 약하다. 실내용으로는 권하지 않는다는 평", "배터리와 발열을 신경 써야 한다"],
+    rating: "다나와 4.7 (리뷰 39) · 11번가 5.0 (리뷰 2)",
+    links: [["다나와에서 보기", "https://prod.danawa.com/info/?pcode=96482285"], ["11번가에서 보기", "https://www.11st.co.kr/products/8987806176"]]
+  },
+  {
+    id: "osmo-action5-pro",
+    name: "DJI 오즈모 액션5 Pro",
+    sub: "스탠다드 콤보",
+    verdict: "buy",
+    price: "430,590원", shop: "다나와 최저가(쿠팡) · 무료배송",
+    alt: "11번가 DJI 공식 수입원 453,740원 · 도착일 확인 못 함",
+    why: "리뷰가 가장 많고 별점도 가장 높은데, 후속 모델보다 약 10만 원 쌉니다.",
+    reasons: [
+      "출시가 509,000원 → 430,590원. 후속 오즈모 액션6 스탠다드 콤보는 537,540원입니다.",
+      "별점 4.9, 리뷰 110개. 배터리·화질·어두운 곳 촬영 칭찬이 구체적입니다.",
+      "스탠다드 콤보에는 삼각대·셀카봉이 없습니다. 오래 찍을 계획이면 배터리 3개가 든 어드벤처 콤보(581,140원)를 보세요.",
+      "최신 기종이 꼭 필요하면 액션6를 사는 편이 맞습니다.",
+      "재고 없이 팔아 2주 걸렸다는 경험담이 있으니, 주문 전에 도착 예정일을 꼭 확인하세요."
+    ],
+    pros: ["배터리가 오래 간다 (구매자 실측: 4K 약 2시간, 1080p 약 3시간)", "화질이 좋고 밤이나 물속에서도 잘 나온다", "자석 마운트가 편하고 메뉴가 직관적이다. 내장 47GB"],
+    cons: ["삼각대·셀카봉을 따로 사야 하고 정품 액세서리가 비싸다", "실내 자동 모드에서 전등이 깜빡이듯 찍힌다", "재고 없이 팔아 2주 걸렸다는 경험담이 있다"],
+    rating: "다나와 4.9 (리뷰 110) · 11번가 4.8 (리뷰 6)",
+    links: [["다나와에서 보기", "https://prod.danawa.com/info/?pcode=67404887"], ["11번가에서 보기", "https://www.11st.co.kr/products/7562105807"]]
+  },
+  {
+    id: "mac-mini-m6",
+    name: "맥미니 M6",
+    sub: "32GB를 찾았지만 없음 → 24GB / 512GB 기준",
+    verdict: "other",
+    shareNote: "32GB는 쇼핑몰에 없음",
+    price: "2,199,000원", shop: "다나와 최저가(온에디트) · 무료배송",
+    alt: "11번가 전자제품프라자 2,450,000원 · 도착일 확인 못 함",
+    why: "32GB 구성은 두 쇼핑몰에 없습니다. 구성을 바꾸거나 사는 곳을 바꿔야 합니다.",
+    reasons: [
+      "쇼핑몰에 있는 구성은 16GB/256GB, 16GB/512GB, 24GB/512GB 세 가지뿐입니다.",
+      "24GB/512GB는 16GB/512GB보다 약 53만 원 비쌉니다. 메모리 8GB 차이 값으로는 큽니다.",
+      "32GB가 꼭 필요하면 주문 제작(CTO)으로 사야 합니다. 그 가격은 확인하지 못했습니다.",
+      "16GB로 충분하다면 11번가 Apple 공식 브랜드관 16GB/512GB 1,747,050원이 조사한 날 기준 다음 날 도착이었습니다."
+    ],
+    table: {
+      head: ["구성", "다나와", "11번가"],
+      rows: [["16GB / 256GB", "1,364,090원", "1,409,060원"], ["16GB / 512GB", "1,673,490원", "1,747,050원"], ["24GB / 512GB", "2,199,000원", "2,450,000원"], ["32GB", "없음", "없음"]]
+    },
+    pros: ["작아서 책상이 깔끔해진다", "조용하고 빠르다. 여러 작업을 함께 해도 버벅이지 않는다", "윈도우에서 넘어온 사람도 만족한다"],
+    cons: ["값이 올랐다는 말이 여러 번 나온다", "32GB 구성을 쇼핑몰에서 살 수 없다 (조사에서 확인한 사실)"],
+    rating: "다나와 5.0 (리뷰 3) · 11번가 리뷰 없음. 리뷰가 적어 16GB 모델 리뷰 15개를 함께 읽었습니다.",
+    links: [["다나와에서 보기", "https://prod.danawa.com/info/?pcode=124045649"], ["11번가에서 보기", "https://www.11st.co.kr/products/9718260261"]]
+  }
+];
+
+const LOG = [
+  ["12/25", "첫 조사. 인스타360 GO Ultra, 오즈모 액션5 Pro, 맥미니 M6"]
+];
+/* ───────── 여기까지 ───────── */
+
+const VERDICT = { buy: "지금 사라", other: "다른 걸 사라", wait: "기다려라" };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const li = a => a.map(x => `<li>${esc(x)}</li>`).join("");
+const md = UPDATED.slice(5).replace("-", "/");
+
+document.getElementById("meta").textContent = `${md} 조사 · 다나와·11번가 · 물건 ${ITEMS.length}개`;
+
+const t = ITEMS.find(i => i.id === TODAY) || ITEMS[0];
+document.getElementById("today").innerHTML = `
+  <span class="label">오늘의 결론</span>
+  <h2>${esc(TODAY_HEADLINE)}</h2>
+  <div class="price">${esc(t.price)}<small>${esc(t.shop)}</small></div>
+  <p>${esc(t.why)}</p>
+  <a class="go" href="#${t.id}">이유 보기</a>`;
+
+document.getElementById("list").innerHTML = ITEMS.map(i => `
+  <section class="item" id="${i.id}">
+    <div class="row">
+      <div><h3>${esc(i.name)}</h3><div class="sub">${esc(i.sub)}</div></div>
+      <span class="tag ${i.verdict}">${VERDICT[i.verdict]}</span>
+    </div>
+    <div class="big">${esc(i.price)}<small>${esc(i.shop)}</small></div>
+    <div class="alt">${esc(i.alt)}</div>
+    <p class="why ${i.verdict}">${esc(i.why)}</p>
+    <div class="links">${i.links.map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join("")}</div>
+    <details>
+      <summary>이유와 리뷰 요약 보기</summary>
+      <ul>${li(i.reasons)}</ul>
+      ${i.table ? `<table class="mini"><thead><tr>${i.table.head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${i.table.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>` : ""}
+      <h4 class="good">써 본 사람이 말한 좋은 점</h4><ul>${li(i.pros)}</ul>
+      <h4 class="bad">아쉬운 점</h4><ul>${li(i.cons)}</ul>
+      <h4>별점</h4><ul><li>${esc(i.rating)}</li></ul>
+    </details>
+  </section>`).join("");
+
+document.getElementById("log").innerHTML = LOG.map(l => `<li><b>${esc(l[0])}</b>${esc(l[1])}</li>`).join("");
+
+// 이유 보기 → 해당 물건 펼치기
+function openHash() {
+  const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (el && el.querySelector("details")) el.querySelector("details").open = true;
+}
+addEventListener("hashchange", openHash); openHash();
+
+// 공유
+const url = location.origin + location.pathname;
+const mark = { buy: "✅", other: "↪️", wait: "⏳" };
+const shareText = () =>
+  `🎁 연말 선물 최저가 탐정 (${md} 조사)\n${TODAY_HEADLINE}\n\n` +
+  ITEMS.map(i => `${mark[i.verdict]} ${i.name} — ${VERDICT[i.verdict]} · ${i.shareNote || i.price}`).join("\n");
+
+const toast = m => { const e = document.getElementById("toast"); e.textContent = m; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("on"), 2200); };
+async function copy(text, msg) {
+  try { await navigator.clipboard.writeText(text); }
+  catch { const a = document.createElement("textarea"); a.value = text; document.body.appendChild(a); a.select(); document.execCommand("copy"); a.remove(); }
+  toast(msg);
+}
+document.getElementById("copy").onclick = () => copy(shareText() + "\n\n" + url, "복사했습니다. 카톡 대화방에 붙여 넣으세요");
+document.getElementById("share").onclick = async () => {
+  if (navigator.share) {
+    try { await navigator.share({ title: "연말 선물 최저가 탐정", text: shareText(), url }); } catch (e) { /* 취소 */ }
+  } else copy(shareText() + "\n\n" + url, "복사했습니다. 카톡 대화방에 붙여 넣으세요");
+};
+</script>
+</body>
+</html>
