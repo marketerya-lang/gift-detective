@@ -58,6 +58,15 @@
   .item .why.wait { background: var(--wait-bg); }
   .links { display: flex; gap: 8px; margin-top: 12px; }
   .links a { flex: 1; text-align: center; padding: 11px 6px; border: 1px solid var(--deep); border-radius: 11px; color: var(--deep); font-weight: 700; font-size: 15px; text-decoration: none; background: #fff; }
+  .deals { margin-top: 14px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .deals h4 { margin: 0; padding: 9px 14px; background: #f0ebdf; font-size: 14px; }
+  .deal { display: grid; grid-template-columns: 22px 1fr auto; gap: 2px 8px; padding: 10px 14px; border-top: 1px solid var(--line); font-size: 14px; }
+  .deal .n { font-weight: 800; color: var(--deep); }
+  .deal .s { font-weight: 700; }
+  .deal .p { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .deal .m { grid-column: 2 / 4; color: var(--sub); font-size: 13px; text-wrap: pretty; }
+  .deal .m b { color: var(--ink); }
+  .deals .dn { margin: 0; padding: 9px 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--sub); text-wrap: pretty; }
   details { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
   summary { cursor: pointer; font-weight: 700; font-size: 15px; color: var(--deep); padding: 4px 0; }
   details ul { margin: 8px 0 0; padding-left: 20px; font-size: 15px; }
@@ -98,7 +107,7 @@
   <div class="today" id="today"></div>
 
   <h2 class="sec">조사한 물건</h2>
-  <p class="sec-sub">최종 가격 = 판매가 + 배송비. 카드 할인·쿠폰은 넣지 않았습니다.</p>
+  <p class="sec-sub">큰 숫자는 판매가 + 배송비입니다. 카드 결제가와 무이자 개월 수는 아래 "유리한 3곳"에 따로 적었습니다.</p>
   <div id="list"></div>
 
   <h2 class="sec">업데이트 기록</h2>
@@ -112,6 +121,8 @@
         <li>다나와와 11번가 화면에서 값을 직접 읽었습니다. 쿠팡·네이버쇼핑은 자동 접속을 막아서 조사하지 못했습니다.</li>
         <li>다나와는 가격비교 사이트입니다. 다나와 값은 다나와가 보여 준 최저가 쇼핑몰의 값이고, 그 쇼핑몰에 들어가 다시 확인하지는 않았습니다.</li>
         <li>11번가는 일부 상세 화면이 막혀 검색 결과 화면의 값만 적은 물건이 있습니다. 그런 물건은 도착 예정일을 확인하지 못했습니다.</li>
+        <li>무이자 개월 수는 다나와 판매처 목록의 안내를 읽고, 열리는 판매 화면(옥션·하이마트·11번가)에서 다시 봤습니다. 쿠팡, G마켓, 네이버 스마트스토어 판매 화면은 막히거나 로그인을 요구해 확인하지 못했습니다.</li>
+        <li>무이자 조건은 카드사·결제 금액·행사 기간에 따라 바뀝니다. 결제 화면에서 본인 카드로 다시 확인하세요. 쿠폰·적립금은 넣지 않았습니다.</li>
         <li>리뷰는 홍보 문구 같은 긴 글, 여러 번 올라온 같은 글, "최고예요" 같은 한 줄, 써 보지 않고 쓴 글을 빼고 읽었습니다.</li>
         <li>로그인·장바구니·결제는 하지 않았습니다.</li>
       </ul>
@@ -141,11 +152,24 @@ const ITEMS = [
   {
     id: "insta360-go-ultra",
     name: "인스타360 GO Ultra",
-    sub: "크리에이터 번들",
+    sub: "크리에이터 번들 · 화이트 기준",
     verdict: "buy",
     price: "497,980원", shop: "다나와 최저가(옥션) · 무료배송",
     alt: "11번가 공식지정점 548,000원 · 12/29(화) 이내 도착",
     why: "출시가보다 약 12만 원 싸고, 이번 달 가격 그래프에서도 낮은 쪽입니다.",
+    deals: [
+      ["옥션", "497,980원", "무이자 <b>최대 3개월</b> (월 165,993원). 옥션 판매 화면에서 확인. 12/29(화) 출발 예정"],
+      ["G마켓", "503,340원", "하나카드 결제가. 일반가 504,840원. 무이자는 다나와 표시로 롯데 24·KB국민 14·삼성 12·하나 12개월이나, 금액 조건은 확인 못 함"],
+      ["쿠팡", "546,000원", "무이자 표시 없음. 접속이 막혀 확인 못 함"]
+    ],
+    dealNote: "다나와는 옥션도 \"최대 24개월\"로 표시하지만, 옥션 판매 화면에는 이 가격에 3개월로 나옵니다. 긴 개월 수는 결제 금액이 클 때만 되는 것으로 보입니다. 11번가(548,000원)의 16개월도 신한·롯데·삼성 100만 원 이상 조건입니다.",
+    deals2Title: "블랙으로 사면 (12/26 조사)",
+    deals2: [
+      ["쿠팡", "546,000원", "무이자 표시 없음. 접속이 막혀 확인 못 함"],
+      ["옥션", "546,730원", "무이자 <b>최대 3개월</b> (월 182,243원). 12/28(월) 출발, 12/29(화) 도착. 옥션 판매 화면에서 확인"],
+      ["G마켓", "546,740원", "다나와에는 \"최대 24개월\"로 표시. 판매 화면은 확인 못 함"]
+    ],
+    deals2Note: "위 가격은 화이트 기준입니다. 블랙(미드나잇 블랙)은 화이트보다 약 4만 8천 원 비싸고, 출시가보다는 약 7만 원 쌉니다. 색이 상관없다면 화이트가 유리합니다.",
     reasons: [
       "출시가 616,000원 → 497,980원 (약 19% 낮음). 백화점·홈쇼핑은 아직 686,000원에 팝니다.",
       "도착 날짜가 확실한 쪽을 원하면 11번가 공식지정점 548,000원.",
@@ -165,6 +189,12 @@ const ITEMS = [
     price: "430,590원", shop: "다나와 최저가(쿠팡) · 무료배송",
     alt: "11번가 DJI 공식 수입원 453,740원 · 도착일 확인 못 함",
     why: "리뷰가 가장 많고 별점도 가장 높은데, 후속 모델보다 약 10만 원 쌉니다.",
+    deals: [
+      ["쿠팡", "430,590원", "무이자 표시 없음. 접속이 막혀 확인 못 함"],
+      ["하이마트", "435,220원", "삼성카드 결제가. 일반가 463,000원. 무이자 <b>삼성 2~3개월</b>, NH농협은 2~6개월. 하이마트 판매 화면에서 확인"],
+      ["11번가", "453,740원", "화면에 \"최대 16개월 무이자\"로 나오지만 신한·롯데·삼성 100만 원 이상 조건이라, 이 가격의 개월 수는 확인 못 함"]
+    ],
+    dealNote: "길게 나눠 내려면: GK코리아·디카몰 463,000원 최대 12개월, G마켓·옥션 468,000원 롯데카드 최대 24개월 (모두 다나와 표시, 금액 조건 확인 못 함).",
     reasons: [
       "출시가 509,000원 → 430,590원. 후속 오즈모 액션6 스탠다드 콤보는 537,540원입니다.",
       "별점 4.9, 리뷰 110개. 배터리·화질·어두운 곳 촬영 칭찬이 구체적입니다.",
@@ -186,6 +216,12 @@ const ITEMS = [
     price: "2,199,000원", shop: "다나와 최저가(온에디트) · 무료배송",
     alt: "11번가 전자제품프라자 2,450,000원 · 도착일 확인 못 함",
     why: "32GB 구성은 두 쇼핑몰에 없습니다. 구성을 바꾸거나 사는 곳을 바꿔야 합니다.",
+    deals: [
+      ["온에디트", "2,199,000원", "무이자 <b>최대 12개월</b> (다나와 표시. 판매 화면은 로그인을 요구해 확인 못 함)"],
+      ["애플에 관한 모든것", "2,220,330원", "무이자 <b>최대 12개월</b> (다나와 표시. 판매 화면 확인 못 함)"],
+      ["G마켓", "2,273,300원", "하나카드 결제가. 일반가 2,274,800원. 무이자 롯데 24·KB국민 14·삼성 12·하나 12개월 (다나와 표시). 주문 제작·예약 발송 상품"]
+    ],
+    dealNote: "현금으로 사면 피씨블랙 2,180,000원이 가장 쌉니다(현금가, 카드 무이자 없음).",
     reasons: [
       "쇼핑몰에 있는 구성은 16GB/256GB, 16GB/512GB, 24GB/512GB 세 가지뿐입니다.",
       "24GB/512GB는 16GB/512GB보다 약 53만 원 비쌉니다. 메모리 8GB 차이 값으로는 큽니다.",
@@ -204,6 +240,8 @@ const ITEMS = [
 ];
 
 const LOG = [
+  ["12/26", "인스타360 GO Ultra 블랙 색상 최저가 추가"],
+  ["12/25", "카드 무이자 개월 수와 카드 결제가 조사 추가. 물건마다 유리한 3곳 정리"],
   ["12/25", "첫 조사. 인스타360 GO Ultra, 오즈모 액션5 Pro, 맥미니 M6"]
 ];
 /* ───────── 여기까지 ───────── */
@@ -211,6 +249,7 @@ const LOG = [
 const VERDICT = { buy: "지금 사라", other: "다른 걸 사라", wait: "기다려라" };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const li = a => a.map(x => `<li>${esc(x)}</li>`).join("");
+const dealBox = (title, deals, note) => deals ? `<div class="deals"><h4>${esc(title)}</h4>${deals.map((d, k) => `<div class="deal"><span class="n">${k + 1}</span><span class="s">${esc(d[0])}</span><span class="p">${esc(d[1])}</span><span class="m">${d[2]}</span></div>`).join("")}${note ? `<p class="dn">${esc(note)}</p>` : ""}</div>` : "";
 const md = UPDATED.slice(5).replace("-", "/");
 
 document.getElementById("meta").textContent = `${md} 조사 · 다나와·11번가 · 물건 ${ITEMS.length}개`;
@@ -232,6 +271,8 @@ document.getElementById("list").innerHTML = ITEMS.map(i => `
     <div class="big">${esc(i.price)}<small>${esc(i.shop)}</small></div>
     <div class="alt">${esc(i.alt)}</div>
     <p class="why ${i.verdict}">${esc(i.why)}</p>
+    ${dealBox("카드 무이자까지 본 유리한 3곳", i.deals, i.dealNote)}
+    ${dealBox(i.deals2Title, i.deals2, i.deals2Note)}
     <div class="links">${i.links.map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join("")}</div>
     <details>
       <summary>이유와 리뷰 요약 보기</summary>
